@@ -3,140 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
-<meta name="description" content="크레이브 신규 고객용·기존 거래처용 공식 명함을 선택하고 공유하는 페이지입니다.">
-<link rel="manifest" href="../manifest.webmanifest">
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
-<title>CRAVE | 명함 링크 관리</title>
+<meta name="theme-color" content="#101010">
+<meta name="description" content="CRAVE 디지털 명함과 이미지 명함을 한 화면에서 관리하고 전달합니다.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>CRAVE | 통합 명함 관리자</title>
 <style>
-:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--line:#333;--muted:#a6a6a6;--text:#f7f7f7;--accent:#d9ff45}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#303030 0,#101010 48%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
-main{width:min(100%,520px);margin:0 auto;padding:34px 0 28px}.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px}.logo{font-size:27px;font-weight:900;letter-spacing:.16em}.tag{font-size:11px;color:var(--accent);border:1px solid #56651c;border-radius:99px;padding:7px 10px;letter-spacing:.08em}
-.eyebrow{color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}.headline{font-size:29px;line-height:1.35;letter-spacing:-.06em;margin:10px 0 9px}.sub{color:var(--muted);font-size:14px;margin:0 0 26px}
-.card{background:linear-gradient(145deg,#222,#171717);border:1px solid var(--line);border-radius:22px;padding:21px;margin:13px 0;box-shadow:0 12px 32px #0005}.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.type{font-size:18px;font-weight:750;letter-spacing:-.04em}.desc{font-size:13px;color:var(--muted);margin-top:6px}.phone{font-size:14px;font-variant-numeric:tabular-nums;margin-top:16px;letter-spacing:.03em}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:19px}.btn{border:1px solid #454545;border-radius:12px;padding:13px 10px;background:#292929;color:#fff;font-weight:700;font-size:13px;text-align:center;text-decoration:none;cursor:pointer}.btn.primary{background:var(--accent);border-color:var(--accent);color:#151515}.install{width:100%;margin-top:16px;background:transparent;border:1px solid #626262;color:#eee;border-radius:13px;padding:14px;font-weight:650;font-size:14px;cursor:pointer}.hint{color:var(--muted);font-size:12px;line-height:1.6;margin:12px 3px 0}.foot{margin-top:38px;border-top:1px solid #292929;padding-top:18px;color:#777;font-size:10px;letter-spacing:.13em}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-
-/* Image-card manager */
-.image-tools{margin-top:28px}.section-title{font-size:19px;font-weight:800;margin:0 0 7px}.section-note{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 14px}
-.image-card{background:#191919;border:1px solid #383838;border-radius:18px;padding:16px;margin:12px 0}.image-card h2{font-size:16px;margin:0 0 5px}.image-card .small{font-size:12px;color:var(--muted);margin:0 0 12px}
-.dropzone{border:1px dashed #656565;border-radius:13px;min-height:104px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:#ccc;font-size:13px;line-height:1.6;background:#141414}
-.dropzone.drag{border-color:var(--accent);background:#202414}.preview{display:none;width:100%;max-height:540px;object-fit:contain;background:#080808;border-radius:12px;margin-top:12px}
-.image-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.image-actions button,.image-actions label{display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid #454545;border-radius:10px;background:#292929;color:#fff;font-size:12px;font-weight:700;padding:9px;text-align:center;cursor:pointer}
-.image-actions .save{background:var(--accent);border-color:var(--accent);color:#151515}.image-actions input{display:none}.img-status{font-size:11px;color:#aaa;min-height:17px;margin:9px 1px 0}.storage-warning{border-left:3px solid #d9ff45;padding:9px 11px;background:#22251a;color:#d7d7d7;font-size:11px;line-height:1.6;margin-top:12px}
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--line:#383838;--muted:#aaa;--text:#f7f7f7;--accent:#d9ff45}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#303030 0,#101010 48%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{width:min(100%,560px);margin:auto;padding:25px 0 32px}.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.logo{font-size:25px;font-weight:900;letter-spacing:.16em}.tag{font-size:10px;color:var(--accent);border:1px solid #56651c;border-radius:99px;padding:7px 10px;letter-spacing:.08em}
+.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.16em}.headline{font-size:28px;line-height:1.3;letter-spacing:-.06em;margin:9px 0}.sub{font-size:13px;color:var(--muted);margin:0 0 20px}
+.person{background:linear-gradient(145deg,#222,#171717);border:1px solid var(--line);border-radius:21px;padding:17px;margin:14px 0;box-shadow:0 12px 30px #0005}.person-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.type{font-size:18px;font-weight:800}.desc{font-size:12px;color:var(--muted);margin-top:4px}.phone{font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.03em;margin:12px 0}
+.digital-actions,.image-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{display:flex;align-items:center;justify-content:center;min-height:43px;padding:10px 8px;border:1px solid #484848;border-radius:11px;background:#292929;color:#fff;font-size:12px;font-weight:750;text-align:center;text-decoration:none;cursor:pointer}.btn.primary,.btn.combined{background:var(--accent);border-color:var(--accent);color:#151515}.btn.combined{grid-column:1/-1;min-height:48px;font-size:13px}
+.image-area{margin-top:18px;padding-top:16px;border-top:1px solid #393939}.image-heading{font-size:14px;font-weight:800;margin:0 0 10px}.preview-wrap{position:relative;background:#090909;border:1px solid #333;border-radius:12px;overflow:hidden}.preview{display:block;width:100%;max-height:360px;object-fit:contain}.empty{display:none;min-height:120px;padding:22px;text-align:center;color:#bbb;font-size:12px;line-height:1.7;align-content:center}
+.image-actions{margin-top:9px}.image-actions label,.image-actions button{display:flex;align-items:center;justify-content:center;min-height:41px;padding:9px 7px;border:1px solid #484848;border-radius:10px;background:#292929;color:#fff;font-size:11px;font-weight:750;text-align:center;cursor:pointer}.image-actions .save{background:var(--accent);border-color:var(--accent);color:#151515}.image-actions input{display:none}.status{font-size:11px;color:#aaa;min-height:17px;margin:9px 1px 0;line-height:1.5}
+.install{width:100%;margin-top:14px;background:transparent;border:1px solid #626262;color:#eee;border-radius:12px;padding:13px;font-size:13px;font-weight:700;cursor:pointer}.hint{font-size:11px;color:var(--muted);line-height:1.6;margin:9px 2px}.foot{margin-top:28px;border-top:1px solid #292929;padding-top:17px;color:#777;font-size:10px;letter-spacing:.13em}
+button:focus-visible,a:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="CRAVE"><meta property="og:title" content="CRAVE | 명함 링크 관리"><meta property="og:description" content="크레이브 신규 고객용·기존 거래처용 공식 명함을 선택하고 공유하는 페이지입니다."><meta property="og:url" content="https://honggaya81-code.github.io/crave-digital-card/manage/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="CRAVE | 명함 링크 관리"><meta name="twitter:description" content="크레이브 신규 고객용·기존 거래처용 공식 명함을 선택하고 공유하는 페이지입니다.">
 </head>
 <body>
 <main>
-<header class="brand"><div class="logo">CRAVE</div><div class="tag">BUSINESS CARD</div></header>
-<div class="eyebrow">DIGITAL CARD MANAGER</div>
-<h1 class="headline">전달할 명함을<br>선택하세요.</h1>
-<p class="sub">열기 · 링크 복사 · 바로 전달</p>
-<section class="card" aria-labelledby="new-title">
-<div class="card-head"><div><div class="type" id="new-title">신규 고객용</div><div class="desc">처음 방문하는 고객에게 전달</div></div></div>
-<div class="phone">010-8460-4185</div>
-<div class="actions">
-<a class="btn primary" href="../new/">명함 열기</a><button class="btn" type="button" data-copy="../new/">링크 복사</button>
-<button class="btn" type="button" data-share="../new/">바로 전달</button><a class="btn" href="tel:01084604185">전화 걸기</a>
-</div></section>
-<section class="card" aria-labelledby="existing-title">
-<div class="card-head"><div><div class="type" id="existing-title">기존 거래처용</div><div class="desc">기존 거래처 및 협력사에 전달</div></div></div>
-<div class="phone">010-8640-1001</div>
-<div class="actions">
-<a class="btn primary" href="../existing/">명함 열기</a><button class="btn" type="button" data-copy="../existing/">링크 복사</button>
-<button class="btn" type="button" data-share="../existing/">바로 전달</button><a class="btn" href="tel:01086401001">전화 걸기</a>
-</div></section>
-<button class="install" id="install" type="button">＋ 홈 화면에 앱처럼 추가</button>
-<p class="hint" id="hint" aria-live="polite">홈 화면에 추가해 두면 다음부터 주소를 찾지 않고 바로 열 수 있습니다.</p>
+<header class="brand"><div class="logo">CRAVE</div><div class="tag">DIGITAL + IMAGE CARD</div></header>
+<div class="eyebrow">ONE SCREEN · TWO CARD TYPES</div>
+<h1 class="headline">명함 관리와 전달을<br>한 화면에서.</h1>
+<p class="sub">디지털 링크와 이미지 명함을 각각 관리하거나 한 번에 전달하세요.</p>
 
-<section class="image-tools" aria-labelledby="image-tools-title">
-<h2 class="section-title" id="image-tools-title">이미지 명함 관리</h2>
-<p class="section-note">이미지를 붙여넣거나 선택해 등록한 뒤 미리보기·PNG 저장·공유할 수 있습니다.</p>
-<div class="image-card" data-card="new">
-<h2>신규 고객용 이미지 명함</h2><p class="small">010-8460-4185</p>
-<div class="dropzone" tabindex="0" role="button" aria-label="신규 고객용 이미지 붙여넣기 또는 선택">이미지를 여기에 붙여넣기(Ctrl+V)<br>또는 아래에서 이미지 선택</div>
-<img class="preview" alt="신규 고객용 이미지 명함 미리보기">
+<section class="person" data-card="new" data-phone="010-8460-4185" data-title="신규 고객용">
+<div class="person-head"><div><div class="type">신규 고객용</div><div class="desc">처음 방문하는 고객에게 전달</div></div></div>
+<div class="phone">010-8460-4185</div>
+<div class="digital-actions">
+<a class="btn primary" href="../new/">디지털 명함 열기</a>
+<button class="btn" type="button" data-copy>디지털 링크 복사</button>
+<button class="btn" type="button" data-share-link>디지털 명함 전달</button>
+<a class="btn" href="tel:01084604185">전화 걸기</a>
+</div>
+<div class="image-area">
+<h2 class="image-heading">이미지 명함</h2>
+<div class="preview-wrap"><img class="preview" src="../cards/new-customer.svg" alt="신규 고객용 이미지 명함"><div class="empty">이미지를 선택하거나 붙여넣으세요.<br>이미지 파일을 여기에 끌어놓아도 됩니다.</div></div>
 <div class="image-actions">
 <label>이미지 선택<input type="file" accept="image/*"></label>
 <button type="button" data-clipboard>클립보드에서 가져오기</button>
 <button type="button" class="save" data-download>PNG 저장</button>
 <button type="button" data-share-image>이미지 공유</button>
-<button type="button" data-clear>이미지 삭제</button>
-</div><p class="img-status" aria-live="polite"></p>
+<button type="button" data-clear>사용자 이미지 삭제</button>
 </div>
-<div class="image-card" data-card="existing">
-<h2>기존 거래처용 이미지 명함</h2><p class="small">010-8640-1001</p>
-<div class="dropzone" tabindex="0" role="button" aria-label="기존 거래처용 이미지 붙여넣기 또는 선택">이미지를 여기에 붙여넣기(Ctrl+V)<br>또는 아래에서 이미지 선택</div>
-<img class="preview" alt="기존 거래처용 이미지 명함 미리보기">
-<div class="image-actions">
-<label>이미지 선택<input type="file" accept="image/*"></label>
-<button type="button" data-clipboard>클립보드에서 가져오기</button>
-<button type="button" class="save" data-download>PNG 저장</button>
-<button type="button" data-share-image>이미지 공유</button>
-<button type="button" data-clear>이미지 삭제</button>
-</div><p class="img-status" aria-live="polite"></p>
+<p class="status" aria-live="polite">기본 이미지 사용 중 · 사용자 이미지 등록 시 이 기기에 저장</p>
 </div>
-<p class="storage-warning">저장 위치 안내: 현재 버전은 이 브라우저·이 기기의 저장공간(IndexedDB)에 보관됩니다. 다른 휴대폰이나 PC와 자동 동기화되지는 않습니다. 기기 간 영구 저장은 인증된 서버 저장소 연결이 필요합니다.</p>
+<button class="btn combined" type="button" data-share-both>디지털 + 이미지 명함 함께 전달</button>
 </section>
-<footer class="foot">CRAVE · DIGITAL BUSINESS CARD</footer>
+
+<section class="person" data-card="existing" data-phone="010-8640-1001" data-title="기존 거래처용">
+<div class="person-head"><div><div class="type">기존 거래처용</div><div class="desc">기존 거래처 및 협력사에 전달</div></div></div>
+<div class="phone">010-8640-1001</div>
+<div class="digital-actions">
+<a class="btn primary" href="../existing/">디지털 명함 열기</a>
+<button class="btn" type="button" data-copy>디지털 링크 복사</button>
+<button class="btn" type="button" data-share-link>디지털 명함 전달</button>
+<a class="btn" href="tel:01086401001">전화 걸기</a>
+</div>
+<div class="image-area">
+<h2 class="image-heading">이미지 명함</h2>
+<div class="preview-wrap"><img class="preview" src="../cards/existing-partner.svg" alt="기존 거래처용 이미지 명함"><div class="empty">이미지를 선택하거나 붙여넣으세요.<br>이미지 파일을 여기에 끌어놓아도 됩니다.</div></div>
+<div class="image-actions">
+<label>이미지 선택<input type="file" accept="image/*"></label>
+<button type="button" data-clipboard>클립보드에서 가져오기</button>
+<button type="button" class="save" data-download>PNG 저장</button>
+<button type="button" data-share-image>이미지 공유</button>
+<button type="button" data-clear>사용자 이미지 삭제</button>
+</div>
+<p class="status" aria-live="polite">기본 이미지 사용 중 · 사용자 이미지 등록 시 이 기기에 저장</p>
+</div>
+<button class="btn combined" type="button" data-share-both>디지털 + 이미지 명함 함께 전달</button>
+</section>
+
+<button class="install" id="install" type="button">＋ 홈 화면에 앱처럼 추가</button>
+<p class="hint" id="hint" aria-live="polite">이미지와 설정은 기존과 동일하게 이 기기의 브라우저에 저장됩니다. 기존 저장 이미지도 그대로 불러옵니다.</p>
+<footer class="foot">CRAVE · AUTOMOTIVE SPECIALIST</footer>
 </main>
 <script>
-const absolute=path=>new URL(path,location.href).href;
-document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
-const url=absolute(button.dataset.copy);
-try{await navigator.clipboard.writeText(url);button.textContent='복사 완료';setTimeout(()=>button.textContent='링크 복사',1600);}
-catch{window.prompt('아래 링크를 복사하세요.',url);}
-}));
-document.querySelectorAll('[data-share]').forEach(button=>button.addEventListener('click',async()=>{
-const url=absolute(button.dataset.share);
-if(navigator.share){try{await navigator.share({title:'CRAVE 명함',text:'크레이브 명함입니다.',url});}catch(e){if(e.name!=='AbortError')alert('공유를 실행하지 못했습니다. 링크 복사를 이용해 주세요.');}}
-else{try{await navigator.clipboard.writeText(url);alert('명함 링크를 복사했습니다.');}catch{window.prompt('아래 링크를 복사하세요.',url);}}
-}));
-let installPrompt;
-const installButton=document.getElementById('install'),hint=document.getElementById('hint');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
-installButton.addEventListener('click',async()=>{
-if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}
-else{hint.textContent='Chrome 메뉴(⋮)에서 “홈 화면에 추가” 또는 “앱 설치”를 선택하세요.';}
+const DB_NAME='crave-image-cards',STORE='cards';
+let dbPromise;
+function openDB(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
+async function dbGet(key){const db=await openDB();return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function dbPut(key,value){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function dbDelete(key){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function cardUrl(card){return new URL(card.dataset.card==='new'?'../new/':'../existing/',location.href).href}
+function setStatus(card,message){card.querySelector('.status').textContent=message}
+function imageBlob(card){return card._imageBlob||null}
+function setImage(card,blob){if(card._objectUrl)URL.revokeObjectURL(card._objectUrl);card._imageBlob=blob;card._objectUrl=URL.createObjectURL(blob);const img=card.querySelector('.preview');img.src=card._objectUrl;img.style.display='block';card.querySelector('.empty').style.display='none'}
+function useDefaultImage(card){if(card._objectUrl)URL.revokeObjectURL(card._objectUrl);card._objectUrl=null;card._imageBlob=null;const img=card.querySelector('.preview');img.src=card.dataset.card==='new'?'../cards/new-customer.svg':'../cards/existing-partner.svg';img.style.display='block';card.querySelector('.empty').style.display='none'}
+async function loadImage(card){try{const saved=await dbGet(card.dataset.card);if(saved){setImage(card,saved);setStatus(card,'저장된 이미지 불러옴 · 이 기기')}}catch(e){setStatus(card,'저장 이미지 불러오기에 실패했습니다. 기본 이미지를 표시합니다.')}}
+async function acceptImage(card,file){if(!file||!file.type?.startsWith('image/')){setStatus(card,'이미지 파일만 등록할 수 있습니다.');return}try{await dbPut(card.dataset.card,file);setImage(card,file);setStatus(card,'이미지 저장 완료 · 이 기기')}catch(e){setStatus(card,'저장 실패: 브라우저 저장공간을 확인해 주세요.')}}
+async function toPng(blob){const url=URL.createObjectURL(blob);try{return await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);canvas.toBlob(out=>out?resolve(out):reject(new Error('PNG 변환 실패')),'image/png')};img.onerror=reject;img.src=url})}finally{URL.revokeObjectURL(url)}}
+async function getCardImage(card){const blob=imageBlob(card);if(blob)return blob;const src=card.dataset.card==='new'?'../cards/new-customer.svg':'../cards/existing-partner.svg';const response=await fetch(src);if(!response.ok)throw new Error('기본 이미지 불러오기 실패');return await response.blob()}
+async function downloadImage(card){const blob=await toPng(await getCardImage(card));const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='CRAVE-'+(card.dataset.card==='new'?'신규고객용':'기존거래처용')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+document.querySelectorAll('.person').forEach(card=>{
+ const key=card.dataset.card,zone=card.querySelector('.preview-wrap'),img=card.querySelector('.preview'),fileInput=card.querySelector('input[type=file]');
+ loadImage(card);
+ fileInput.addEventListener('change',()=>{const f=fileInput.files?.[0];if(f)acceptImage(card,f);fileInput.value=''});
+ card.addEventListener('paste',e=>{const item=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith('image/'));if(item){e.preventDefault();acceptImage(card,item.getAsFile())}});
+ zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.outline='2px solid #d9ff45'});
+ zone.addEventListener('dragleave',()=>zone.style.outline='');
+ zone.addEventListener('drop',e=>{e.preventDefault();zone.style.outline='';acceptImage(card,e.dataTransfer?.files?.[0])});
+ card.querySelector('[data-copy]').addEventListener('click',async()=>{const url=cardUrl(card);try{await navigator.clipboard.writeText(url);setStatus(card,'디지털 명함 링크를 복사했습니다.')}catch{prompt('링크를 복사하세요.',url)}});
+ card.querySelector('[data-share-link]').addEventListener('click',async()=>{const url=cardUrl(card);try{if(navigator.share)await navigator.share({title:'CRAVE '+card.dataset.title,text:'CRAVE 디지털 명함',url});else{await navigator.clipboard.writeText(url);setStatus(card,'링크를 복사했습니다.')}}catch(e){if(e.name!=='AbortError')setStatus(card,'공유를 실행하지 못했습니다. 링크 복사를 이용해 주세요.')}});
+ card.querySelector('[data-clipboard]').addEventListener('click',async()=>{try{if(!navigator.clipboard?.read)throw new Error('unsupported');const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){await acceptImage(card,await item.getType(type));return}}setStatus(card,'클립보드에 이미지가 없습니다. 이미지 복사 후 다시 시도하세요.')}catch(e){setStatus(card,'클립보드 접근이 제한됐습니다. 이미지 선택 또는 붙여넣기를 이용하세요.')}});
+ card.querySelector('[data-download]').addEventListener('click',async()=>{try{await downloadImage(card);setStatus(card,'PNG 저장을 시작했습니다.')}catch(e){setStatus(card,'PNG 저장 실패: 이미지를 다시 선택해 주세요.')}});
+ card.querySelector('[data-share-image]').addEventListener('click',async()=>{try{const blob=await toPng(await getCardImage(card));const f=new File([blob],'CRAVE-'+key+'.png',{type:'image/png'});if(navigator.canShare?.({files:[f]})&&navigator.share){await navigator.share({files:[f],title:'CRAVE 이미지 명함'});setStatus(card,'이미지 공유창을 열었습니다.')}else{await downloadImage(card);setStatus(card,'이 기기는 파일 공유를 지원하지 않아 PNG를 저장했습니다.')}}catch(e){if(e.name!=='AbortError')setStatus(card,'이미지 공유에 실패했습니다. PNG 저장을 이용해 주세요.')}});
+ card.querySelector('[data-clear]').addEventListener('click',async()=>{if(!confirm('이 기기에 저장된 사용자 이미지 명함을 삭제하고 기본 이미지로 되돌릴까요?'))return;try{await dbDelete(key);useDefaultImage(card);setStatus(card,'사용자 이미지를 삭제하고 기본 이미지로 되돌렸습니다.')}catch(e){setStatus(card,'삭제하지 못했습니다. 다시 시도해 주세요.')}});
+ card.querySelector('[data-share-both]').addEventListener('click',async()=>{const url=cardUrl(card);try{const png=await toPng(await getCardImage(card));const f=new File([png],'CRAVE-'+key+'.png',{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[f]})){await navigator.share({title:'CRAVE '+card.dataset.title,text:'디지털 명함 링크: '+url,url,files:[f]});setStatus(card,'디지털 링크와 이미지 파일을 함께 공유했습니다.')}else if(navigator.share){await navigator.share({title:'CRAVE '+card.dataset.title,text:'디지털 명함: '+url,url});const downloadUrl=URL.createObjectURL(png);const a=document.createElement('a');a.href=downloadUrl;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(downloadUrl),1500);setStatus(card,'공유창에는 디지털 링크를 전달했고, 이미지 PNG는 별도로 저장했습니다.')}else{await navigator.clipboard.writeText(url);await downloadImage(card);setStatus(card,'디지털 링크를 복사하고 이미지 PNG를 저장했습니다. 카카오톡에 두 항목을 첨부해 전달하세요.')}}catch(e){if(e.name!=='AbortError')setStatus(card,'통합 전달 실패. 디지털 링크 복사와 PNG 저장을 각각 이용해 주세요.')}});
 });
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
-
-/* Image cards: local IndexedDB storage */
-(()=>{
- const DB='crave-image-cards',STORE='cards';
- let dbPromise;
- function db(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
-  const req=indexedDB.open(DB,1);
-  req.onupgradeneeded=()=>req.result.createObjectStore(STORE);
-  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
- });return dbPromise;}
- async function put(key,blob){const d=await db();return new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put(blob,key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
- async function get(key){const d=await db();return new Promise((res,rej)=>{const r=d.transaction(STORE).objectStore(STORE).get(key);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
- async function del(key){const d=await db();return new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
- document.querySelectorAll('.image-card').forEach(async card=>{
-  const key=card.dataset.card,zone=card.querySelector('.dropzone'),preview=card.querySelector('.preview'),status=card.querySelector('.img-status'),file=card.querySelector('input[type=file]');
-  let current=null,objectUrl=null;
-  function say(s){status.textContent=s;}
-  function show(blob){if(objectUrl)URL.revokeObjectURL(objectUrl);current=blob;objectUrl=URL.createObjectURL(blob);preview.src=objectUrl;preview.style.display='block';zone.style.display='none';}
-  async function accept(blob){if(!blob||!blob.type?.startsWith('image/')){say('이미지 파일만 등록할 수 있습니다.');return;}try{await put(key,blob);show(blob);say('이 기기에 저장했습니다.');}catch(e){say('저장 실패: 브라우저 저장공간을 확인해 주세요.');}}
-  try{const saved=await get(key);if(saved){show(saved);say('저장된 이미지 불러옴 · 이 기기');}}catch(e){say('브라우저 저장공간을 사용할 수 없습니다.');}
-  file.addEventListener('change',()=>{const f=file.files?.[0];if(f)accept(f);file.value='';});
-  card.addEventListener('paste',e=>{const items=[...(e.clipboardData?.items||[])];const item=items.find(x=>x.type.startsWith('image/'));if(item){e.preventDefault();accept(item.getAsFile());}});
-  zone.addEventListener('click',()=>file.click());
-  zone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click();}});
-  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag');});
-  zone.addEventListener('dragleave',()=>zone.classList.remove('drag'));
-  zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('drag');accept(e.dataTransfer?.files?.[0]);});
-  card.querySelector('[data-clipboard]').addEventListener('click',async()=>{
-   try{if(!navigator.clipboard?.read)throw new Error('unsupported');const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){accept(await item.getType(type));return;}}say('클립보드에 이미지가 없습니다. 이미지 복사 후 다시 시도하세요.');}
-   catch{say('클립보드 접근이 제한됐습니다. 이미지 선택 또는 Ctrl+V를 이용하세요.');}
-  });
-  card.querySelector('[data-download]').addEventListener('click',async()=>{if(!current){say('먼저 이미지를 등록하세요.');return;}try{const png=current.type==='image/png'?current:await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>b?resolve(b):reject(new Error('png conversion failed')),'image/png');};im.onerror=reject;im.src=objectUrl;});const a=document.createElement('a');const url=URL.createObjectURL(png);a.href=url;a.download='CRAVE-'+(key==='new'?'신규고객용':'기존거래처용')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(e){say('PNG 변환에 실패했습니다. 다른 이미지 파일로 다시 시도해 주세요.');}});
-  card.querySelector('[data-share-image]').addEventListener('click',async()=>{if(!current){say('먼저 이미지를 등록하세요.');return;}const png= current.type==='image/png'?current:await new Promise(resolve=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.toBlob(resolve,'image/png');};im.src=objectUrl;});const fileObj=new File([png],'CRAVE-'+key+'.png',{type:'image/png'});try{if(navigator.canShare?.({files:[fileObj]})){await navigator.share({files:[fileObj],title:'CRAVE 명함'});say('공유 창을 열었습니다.');}else{card.querySelector('[data-download]').click();say('이 기기는 이미지 공유를 지원하지 않아 PNG를 저장했습니다.');}}catch(e){if(e.name!=='AbortError')say('공유에 실패했습니다. PNG 저장을 이용하세요.');}});
-  card.querySelector('[data-clear]').addEventListener('click',async()=>{if(!confirm('이 기기에 저장된 이미지 명함을 삭제할까요?'))return;await del(key);if(objectUrl)URL.revokeObjectURL(objectUrl);current=null;preview.removeAttribute('src');preview.style.display='none';zone.style.display='flex';say('이 기기의 저장 이미지가 삭제됐습니다.');});
- });
-})();
+let installPrompt;const installButton=document.getElementById('install'),hint=document.getElementById('hint');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else{hint.textContent='Chrome 메뉴(⋮)에서 “홈 화면에 추가” 또는 “앱 설치”를 선택하세요.'}});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{hint.textContent='오프라인 앱 등록에 실패했습니다. 인터넷 연결 후 다시 열어 주세요.'}));
 </script>
 </body>
 </html>
