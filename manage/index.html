@@ -154,7 +154,7 @@ async function renderContacts(){
    info.append(contactNode('div','contact-meta',[item.company,item.phone].filter(Boolean).join(' · ')||'추가 정보 없음'));
    if(item.note)info.append(contactNode('div','contact-meta',item.note));
    const actions=contactNode('div','contact-actions');
-   const contactText=[item.name,item.company,item.phone,item.note].filter(Boolean).join('\\n');
+   const contactText=[item.name,item.company,item.phone,item.note].filter(Boolean).join('\n');
    const copy=contactNode('button','','복사');copy.type='button';copy.addEventListener('click',async()=>{try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(contactText)}else{const ta=document.createElement('textarea');ta.value=contactText;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw new Error('copy failed')}copy.textContent='복사됨';setTimeout(()=>{copy.textContent='복사'},1400)}catch(e){prompt('아래 내용을 복사하세요.',contactText)}});actions.append(copy);
    const share=contactNode('button','','공유');share.type='button';share.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:item.name+' 연락처',text:contactText})}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(contactText);share.textContent='복사됨';setTimeout(()=>{share.textContent='공유'},1400)}else{prompt('아래 내용을 복사해 카카오톡이나 문자로 보내세요.',contactText)}}catch(e){if(e.name!=='AbortError')prompt('공유할 내용을 복사하세요.',contactText)}});actions.append(share);
    if(item.phone){const call=contactNode('button','', '전화');call.type='button';call.addEventListener('click',()=>location.href='tel:'+item.phone.replace(/[^0-9+]/g,''));actions.append(call)}
