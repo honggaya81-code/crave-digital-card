@@ -17,7 +17,7 @@ main{width:min(100%,560px);margin:auto;padding:25px 0 32px}.brand{display:flex;j
 .digital-actions,.image-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{display:flex;align-items:center;justify-content:center;min-height:43px;padding:10px 8px;border:1px solid #484848;border-radius:11px;background:#292929;color:#fff;font-size:12px;font-weight:750;text-align:center;text-decoration:none;cursor:pointer}.btn.primary,.btn.combined{background:var(--accent);border-color:var(--accent);color:#151515}.btn.combined{grid-column:1/-1;min-height:48px;font-size:13px}
 .image-area{margin-top:18px;padding-top:16px;border-top:1px solid #393939}.image-heading{font-size:14px;font-weight:800;margin:0 0 10px}.preview-wrap{position:relative;background:#090909;border:1px solid #333;border-radius:12px;overflow:hidden}.preview{display:block;width:100%;max-height:360px;object-fit:contain}.empty{display:none;min-height:120px;padding:22px;text-align:center;color:#bbb;font-size:12px;line-height:1.7;align-content:center}
 .image-actions{margin-top:9px}.image-actions label,.image-actions button{display:flex;align-items:center;justify-content:center;min-height:41px;padding:9px 7px;border:1px solid #484848;border-radius:10px;background:#292929;color:#fff;font-size:11px;font-weight:750;text-align:center;cursor:pointer}.image-actions .save{background:var(--accent);border-color:var(--accent);color:#151515}.image-actions input{display:none}.status{font-size:11px;color:#aaa;min-height:17px;margin:9px 1px 0;line-height:1.5}
-.install{width:100%;margin-top:14px;background:transparent;border:1px solid #626262;color:#eee;border-radius:12px;padding:13px;font-size:13px;font-weight:700;cursor:pointer}.hint{font-size:11px;color:var(--muted);line-height:1.6;margin:9px 2px}.foot{margin-top:28px;border-top:1px solid #292929;padding-top:17px;color:#777;font-size:10px;letter-spacing:.13em}
+.install{width:100%;margin-top:14px;background:transparent;border:1px solid #626262;color:#eee;border-radius:12px;padding:13px;font-size:13px;font-weight:700;cursor:pointer}.hint{font-size:11px;color:var(--muted);line-height:1.6;margin:9px 2px}.wallet{background:linear-gradient(145deg,#202020,#151515);border:1px solid var(--line);border-radius:21px;padding:17px;margin:18px 0}.wallet h2{font-size:18px;margin:0 0 5px}.wallet-intro{font-size:12px;color:var(--muted);margin:0 0 14px}.wallet-form{display:grid;gap:9px}.wallet-form input,.wallet-form textarea{width:100%;min-height:43px;border:1px solid #484848;border-radius:10px;background:#111;color:#fff;padding:11px;font:inherit;font-size:13px}.wallet-form textarea{min-height:65px;resize:vertical}.wallet-form input[type=file]{padding:9px}.wallet-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wallet-list{display:grid;gap:8px;margin-top:13px}.contact-item{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:9px;border:1px solid #383838;border-radius:12px;background:#151515}.contact-thumb{width:64px;height:64px;border-radius:8px;object-fit:cover;background:#292929}.contact-name{font-size:14px;font-weight:800}.contact-meta{font-size:11px;color:#aaa;margin-top:3px;overflow-wrap:anywhere}.contact-actions{display:flex;flex-direction:column;gap:5px}.contact-actions button{border:1px solid #555;background:#292929;color:#fff;border-radius:7px;padding:7px;font-size:10px}.wallet-empty{padding:18px;text-align:center;color:#999;font-size:12px;border:1px dashed #484848;border-radius:10px}.wallet-search{margin-top:13px}.wallet-search input{width:100%;min-height:42px;padding:10px;border:1px solid #484848;border-radius:10px;background:#111;color:#fff;font:inherit}.foot{margin-top:28px;border-top:1px solid #292929;padding-top:17px;color:#777;font-size:10px;letter-spacing:.13em}
 button:focus-visible,a:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style>
 </head>
@@ -76,6 +76,20 @@ button:focus-visible,a:focus-visible,label:focus-visible{outline:2px solid var(-
 <button class="btn combined" type="button" data-share-both>디지털 + 이미지 명함 함께 전달</button>
 </section>
 
+<section class="wallet" aria-labelledby="wallet-title">
+<h2 id="wallet-title">받은 명함 보관함</h2>
+<p class="wallet-intro">명함을 촬영하거나 이미지로 등록해 이 기기에 보관하세요. 이름·회사명·전화번호로 찾을 수 있습니다.</p>
+<form class="wallet-form" id="contact-form">
+<input id="contact-name" required maxlength="80" placeholder="이름 (필수)">
+<div class="wallet-row"><input id="contact-company" maxlength="100" placeholder="회사명"><input id="contact-phone" type="tel" maxlength="30" placeholder="전화번호"></div>
+<input id="contact-image" type="file" accept="image/*" capture="environment" aria-label="명함 촬영 또는 이미지 선택">
+<textarea id="contact-note" maxlength="500" placeholder="메모 (선택)"></textarea>
+<button class="btn primary" type="submit">명함 보관하기</button>
+</form>
+<div class="wallet-search"><input id="contact-search" type="search" placeholder="이름 또는 회사명 검색" aria-label="받은 명함 검색"></div>
+<div class="wallet-list" id="contact-list"><div class="wallet-empty">아직 보관한 명함이 없습니다.</div></div>
+<p class="hint">받은 명함과 사진은 현재 이 브라우저·기기에 저장됩니다. 다른 기기와 자동 동기화되지는 않습니다.</p>
+</section>
 <button class="install" id="install" type="button">＋ 홈 화면에 앱처럼 추가</button>
 <p class="hint" id="hint" aria-live="polite">이미지와 설정은 기존과 동일하게 이 기기의 브라우저에 저장됩니다. 기존 저장 이미지도 그대로 불러옵니다.</p>
 <footer class="foot">CRAVE · AUTOMOTIVE SPECIALIST</footer>
@@ -83,7 +97,7 @@ button:focus-visible,a:focus-visible,label:focus-visible{outline:2px solid var(-
 <script>
 const DB_NAME='crave-image-cards',STORE='cards';
 let dbPromise;
-function openDB(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
+function openDB(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE);if(!db.objectStoreNames.contains('contacts'))db.createObjectStore('contacts',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
 async function dbGet(key){const db=await openDB();return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function dbPut(key,value){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
 async function dbDelete(key){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
@@ -117,6 +131,45 @@ let installPrompt;const installButton=document.getElementById('install'),hint=do
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else{hint.textContent='Chrome 메뉴(⋮)에서 “홈 화면에 추가” 또는 “앱 설치”를 선택하세요.'}});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{hint.textContent='오프라인 앱 등록에 실패했습니다. 인터넷 연결 후 다시 열어 주세요.'}));
+
+// 받은 명함 보관함: 기존 CRAVE 이미지 저장소와 같은 IndexedDB에 보관
+const contactStore='contacts';
+function contactTx(mode='readonly'){return openDB().then(db=>db.transaction(contactStore,mode).objectStore(contactStore))}
+async function contactAll(){const store=await contactTx();return new Promise((resolve,reject)=>{const r=store.getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+async function contactSave(item){const store=await contactTx('readwrite');return new Promise((resolve,reject)=>{const r=store.put(item);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+async function contactDelete(id){const store=await contactTx('readwrite');return new Promise((resolve,reject)=>{const r=store.delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+const contactForm=document.getElementById('contact-form'),contactList=document.getElementById('contact-list'),contactSearch=document.getElementById('contact-search');
+function contactNode(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+async function renderContacts(){
+ try{
+  const q=contactSearch.value.trim().toLocaleLowerCase('ko');
+  const items=(await contactAll()).sort((a,b)=>b.createdAt-a.createdAt).filter(x=>[x.name,x.company,x.phone].join(' ').toLocaleLowerCase('ko').includes(q));
+  contactList.replaceChildren();
+  if(!items.length){contactList.append(contactNode('div','wallet-empty',q?'검색 결과가 없습니다.':'아직 보관한 명함이 없습니다.'));return}
+  for(const item of items){
+   const row=contactNode('article','contact-item');
+   const thumb=contactNode('img','contact-thumb');thumb.alt=item.name+' 명함';if(item.image)thumb.src=URL.createObjectURL(item.image);else thumb.src='../icon.svg';
+   const info=contactNode('div','');info.append(contactNode('div','contact-name',item.name));
+   info.append(contactNode('div','contact-meta',[item.company,item.phone].filter(Boolean).join(' · ')||'추가 정보 없음'));
+   if(item.note)info.append(contactNode('div','contact-meta',item.note));
+   const actions=contactNode('div','contact-actions');
+   if(item.phone){const call=contactNode('button','', '전화');call.type='button';call.addEventListener('click',()=>location.href='tel:'+item.phone.replace(/[^0-9+]/g,''));actions.append(call)}
+   if(item.image){const view=contactNode('button','','사진 보기');view.type='button';view.addEventListener('click',()=>{const u=URL.createObjectURL(item.image);const w=window.open();if(w){const im=w.document.createElement('img');im.src=u;im.style='max-width:100%;height:auto';w.document.body.append(im);w.addEventListener('beforeunload',()=>URL.revokeObjectURL(u))}else URL.revokeObjectURL(u)});actions.append(view)}
+   const del=contactNode('button','','삭제');del.type='button';del.addEventListener('click',async()=>{if(confirm('이 명함을 보관함에서 삭제할까요?')){await contactDelete(item.id);renderContacts()}});actions.append(del);
+   row.append(thumb,info,actions);contactList.append(row);
+  }
+ }catch(e){contactList.replaceChildren(contactNode('div','wallet-empty','명함 목록을 불러오지 못했습니다. 브라우저 저장공간을 확인해 주세요.'))}
+}
+contactForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const file=document.getElementById('contact-image').files?.[0];
+ if(file&&!file.type.startsWith('image/')){alert('이미지 파일만 등록할 수 있습니다.');return}
+ const item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2),name:document.getElementById('contact-name').value.trim(),company:document.getElementById('contact-company').value.trim(),phone:document.getElementById('contact-phone').value.trim(),note:document.getElementById('contact-note').value.trim(),image:file||null,createdAt:Date.now()};
+ try{await contactSave(item);contactForm.reset();await renderContacts();}catch(err){alert('저장에 실패했습니다. 기기의 저장공간을 확인해 주세요.')}
+});
+contactSearch.addEventListener('input',renderContacts);
+renderContacts();
+
 </script>
 </body>
 </html>
