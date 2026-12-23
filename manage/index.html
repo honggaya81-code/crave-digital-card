@@ -144,6 +144,7 @@ async function renderContacts(){
  try{
   const q=contactSearch.value.trim().toLocaleLowerCase('ko');
   const items=(await contactAll()).sort((a,b)=>b.createdAt-a.createdAt).filter(x=>[x.name,x.company,x.phone].join(' ').toLocaleLowerCase('ko').includes(q));
+  contactList.querySelectorAll('.contact-thumb').forEach(img=>{if(img._objectUrl)URL.revokeObjectURL(img._objectUrl)});
   contactList.replaceChildren();
   if(!items.length){contactList.append(contactNode('div','wallet-empty',q?'검색 결과가 없습니다.':'아직 보관한 명함이 없습니다.'));return}
   for(const item of items){
