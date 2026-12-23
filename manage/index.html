@@ -148,7 +148,7 @@ async function renderContacts(){
   if(!items.length){contactList.append(contactNode('div','wallet-empty',q?'검색 결과가 없습니다.':'아직 보관한 명함이 없습니다.'));return}
   for(const item of items){
    const row=contactNode('article','contact-item');
-   const thumb=contactNode('img','contact-thumb');thumb.alt=item.name+' 명함';if(item.image)thumb.src=URL.createObjectURL(item.image);else thumb.src='../icon.svg';
+   const thumb=contactNode('img','contact-thumb');thumb.alt=item.name+' 명함';if(item.image){thumb._objectUrl=URL.createObjectURL(item.image);thumb.src=thumb._objectUrl}else thumb.src='../icon.svg';
    const info=contactNode('div','');info.append(contactNode('div','contact-name',item.name));
    info.append(contactNode('div','contact-meta',[item.company,item.phone].filter(Boolean).join(' · ')||'추가 정보 없음'));
    if(item.note)info.append(contactNode('div','contact-meta',item.note));
@@ -186,7 +186,7 @@ async function exportWalletBackup(){
 async function restoreWalletBackup(file){
  const data=JSON.parse(await file.text());
  if(data.format!=='crave-wallet-backup'||data.version!==1||!Array.isArray(data.contacts)||!Array.isArray(data.cardImages))throw new Error('지원하지 않는 백업 파일입니다.');
- if(!confirm('현재 보관된 명함과 사용자 이미지 명함을 백업 파일 내용으로 교체할까요?'))return;
+ if(!confirm('현재 보관된 명함과 사용자 이미지 명함을 백업 파일 내용으로 교체할까요?'))return false;
  const db=await openDB();
  await new Promise((resolve,reject)=>{
   const tx=db.transaction([contactStore,STORE],'readwrite'),cs=tx.objectStore(contactStore),is=tx.objectStore(STORE);
@@ -196,9 +196,10 @@ async function restoreWalletBackup(file){
   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)
  });
  await renderContacts();
+ return true;
 }
 document.getElementById('wallet-backup').addEventListener('click',async()=>{try{await exportWalletBackup()}catch(e){alert('백업 파일을 만들지 못했습니다.')}})
-document.getElementById('wallet-restore-file').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{await restoreWalletBackup(file);alert('백업 복원을 마쳤습니다.')}catch(err){alert(err.message||'백업 복원에 실패했습니다.')}finally{e.target.value=''}})
+document.getElementById('wallet-restore-file').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const before=await restoreWalletBackup(file);if(before!==false)alert('백업 복원을 마쳤습니다.')}catch(err){alert(err.message||'백업 복원에 실패했습니다.')}finally{e.target.value=''}})
 
 
 </script>
