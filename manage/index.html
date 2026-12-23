@@ -86,7 +86,7 @@ button:focus-visible,a:focus-visible,label:focus-visible{outline:2px solid var(-
 <textarea id="contact-note" maxlength="500" placeholder="메모 (선택)"></textarea>
 <button class="btn primary" type="submit">명함 보관하기</button>
 </form>
-<div class="wallet-search"><input id="contact-search" type="search" placeholder="이름 또는 회사명 검색" aria-label="받은 명함 검색"></div>
+<div class="wallet-row" style="margin-top:10px"><button class="btn" id="wallet-backup" type="button">백업 파일 저장</button><label class="btn" for="wallet-restore-file">백업 복원<input id="wallet-restore-file" type="file" accept="application/json,.json"></label></div><div class="wallet-search"><input id="contact-search" type="search" placeholder="이름 또는 회사명 검색" aria-label="받은 명함 검색"></div>
 <div class="wallet-list" id="contact-list"><div class="wallet-empty">아직 보관한 명함이 없습니다.</div></div>
 <p class="hint">받은 명함과 사진은 현재 이 브라우저·기기에 저장됩니다. 다른 기기와 자동 동기화되지는 않습니다.</p>
 </section>
@@ -169,6 +169,37 @@ contactForm.addEventListener('submit',async e=>{
 });
 contactSearch.addEventListener('input',renderContacts);
 renderContacts();
+
+async function blobToDataUrl(blob){return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}
+function dataUrlToBlob(data){const parts=data.split(',');const mime=(parts[0].match(/data:(.*?);base64/)||[])[1]||'application/octet-stream';const raw=atob(parts[1]);const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new Blob([bytes],{type:mime})}
+async function readStore(storeName,keysOnly=false){const db=await openDB();return await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readonly'),s=tx.objectStore(storeName),r=keysOnly?s.getAllKeys():s.getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+async function exportWalletBackup(){
+ const contacts=await contactAll();
+ const savedImages=await readStore(STORE);
+ const imageKeys=await readStore(STORE,true);
+ const backup={format:'crave-wallet-backup',version:1,createdAt:new Date().toISOString(),contacts:[],cardImages:[]};
+ for(const c of contacts){backup.contacts.push({...c,image:c.image?await blobToDataUrl(c.image):null})}
+ for(let i=0;i<savedImages.length;i++){const blob=savedImages[i];backup.cardImages.push({key:imageKeys[i],image:await blobToDataUrl(blob)})}
+ const file=new Blob([JSON.stringify(backup)],{type:'application/json'});
+ const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='CRAVE-WALLET-BACKUP-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+async function restoreWalletBackup(file){
+ const data=JSON.parse(await file.text());
+ if(data.format!=='crave-wallet-backup'||data.version!==1||!Array.isArray(data.contacts)||!Array.isArray(data.cardImages))throw new Error('지원하지 않는 백업 파일입니다.');
+ if(!confirm('현재 보관된 명함과 사용자 이미지 명함을 백업 파일 내용으로 교체할까요?'))return;
+ const db=await openDB();
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction([contactStore,STORE],'readwrite'),cs=tx.objectStore(contactStore),is=tx.objectStore(STORE);
+  cs.clear();is.clear();
+  for(const c of data.contacts){cs.put({...c,image:c.image?dataUrlToBlob(c.image):null})}
+  for(const item of data.cardImages){is.put(dataUrlToBlob(item.image),item.key)}
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)
+ });
+ await renderContacts();
+}
+document.getElementById('wallet-backup').addEventListener('click',async()=>{try{await exportWalletBackup()}catch(e){alert('백업 파일을 만들지 못했습니다.')}})
+document.getElementById('wallet-restore-file').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{await restoreWalletBackup(file);alert('백업 복원을 마쳤습니다.')}catch(err){alert(err.message||'백업 복원에 실패했습니다.')}finally{e.target.value=''}})
+
 
 </script>
 </body>
